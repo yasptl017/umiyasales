@@ -85,6 +85,20 @@
   </div>
 </footer>
 
+<div class="cart-overlay" id="cartOverlay" hidden></div>
+<aside class="cart-panel" id="cartPanel" aria-label="Shopping cart" aria-hidden="true">
+  <div class="cart-head">
+    <div><b>Your cart</b><span id="cartItemCount">0 items</span></div>
+    <button class="icon-btn" type="button" id="cartClose" aria-label="Close cart"><svg class="i"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-empty" id="cartEmpty">Your cart is empty. Add products to order them together on WhatsApp.</div>
+  <div class="cart-foot" id="cartFoot" hidden>
+    <div class="cart-total"><span>Total</span><b id="cartTotal">₹0</b></div>
+    <button class="btn wa" type="button" id="cartWhatsapp"><svg class="i"><use href="#i-whatsapp"/></svg> Send order on WhatsApp</button>
+  </div>
+</aside>
+<button class="float-cart" type="button" id="cartToggle" aria-label="Open cart" aria-controls="cartPanel" aria-expanded="false"><svg class="i lg"><use href="#i-cart"/></svg><span class="cart-badge" id="cartBadge" hidden>0</span></button>
 <a class="float-wa" href="{{ \App\Models\Setting::whatsappUrl('Hi '.$site['contact_person'].', I have a query.') }}" target="_blank" rel="noopener" title="Chat on WhatsApp"><svg class="i lg"><use href="#i-whatsapp"/></svg></a>
 <script>
 (function(){
@@ -137,6 +151,36 @@
   document.getElementById('overlay').addEventListener('click',function(){set(false)});
   document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){set(false)})});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false);hdr.classList.remove('search-open')}});
+})();
+</script>
+<script>
+(function(){
+  var storageKey='umiya-cart',panel=document.getElementById('cartPanel'),overlay=document.getElementById('cartOverlay'),toggle=document.getElementById('cartToggle'),badge=document.getElementById('cartBadge'),itemsEl=document.getElementById('cartItems'),emptyEl=document.getElementById('cartEmpty'),foot=document.getElementById('cartFoot'),totalEl=document.getElementById('cartTotal'),countEl=document.getElementById('cartItemCount');
+  var whatsappUrl=@json(\App\Models\Setting::whatsappUrl()),contact=@json($site['contact_person']),shop=@json($site['shop_name']);
+  function read(){try{var value=JSON.parse(localStorage.getItem(storageKey)||'[]');return Array.isArray(value)?value:[]}catch(e){return []}}
+  function save(cart){try{localStorage.setItem(storageKey,JSON.stringify(cart))}catch(e){}}
+  function money(value){return '₹'+Math.round(value).toLocaleString('en-IN')}
+  function cartCount(cart){return cart.reduce(function(total,item){return total+item.quantity},0)}
+  function render(){
+    var cart=read(),count=cartCount(cart),total=cart.reduce(function(sum,item){return sum+(item.price*item.quantity)},0);
+    badge.hidden=count===0;badge.textContent=count>99?'99+':count;countEl.textContent=count+' '+(count===1?'item':'items');totalEl.textContent=money(total);itemsEl.replaceChildren();
+    cart.forEach(function(item){
+      var row=document.createElement('div');row.className='cart-item';
+      var details=document.createElement('div');details.className='cart-item-info';var title=document.createElement('b');title.textContent=item.title;var price=document.createElement('span');price.textContent=money(item.price)+' each';details.append(title,price);
+      var controls=document.createElement('div');controls.className='cart-item-controls';
+      [['−','decrease','Decrease quantity'],[item.quantity,'quantity','Quantity'],['+','increase','Increase quantity'],['Remove','remove','Remove item']].forEach(function(control){var button=document.createElement('button');button.type='button';button.textContent=control[0];button.dataset.cartAction=control[1];button.dataset.productId=item.id;button.setAttribute('aria-label',control[2]);if(control[1]==='quantity'){button.disabled=true}if(control[1]==='remove'){button.className='cart-remove'}controls.appendChild(button)});
+      row.append(details,controls);itemsEl.appendChild(row);
+    });
+    emptyEl.hidden=count!==0;foot.hidden=count===0;
+  }
+  function setOpen(open){panel.classList.toggle('open',open);panel.setAttribute('aria-hidden',String(!open));overlay.hidden=!open;toggle.setAttribute('aria-expanded',String(open));document.body.classList.toggle('cart-open',open)}
+  document.addEventListener('click',function(event){
+    var add=event.target.closest('[data-cart-add]');if(add){var cart=read(),id=add.dataset.productId,item=cart.find(function(row){return row.id===id});if(item){item.quantity++}else{cart.push({id:id,title:add.dataset.productTitle,price:Number(add.dataset.productPrice),url:add.dataset.productUrl,quantity:1})}save(cart);render();setOpen(true);return}
+    var action=event.target.closest('[data-cart-action]');if(!action)return;var updated=read().map(function(item){if(item.id===action.dataset.productId&&action.dataset.cartAction==='increase')item.quantity++;if(item.id===action.dataset.productId&&action.dataset.cartAction==='decrease')item.quantity--;return item}).filter(function(item){return !(item.id===action.dataset.productId&&action.dataset.cartAction==='remove')&&item.quantity>0});save(updated);render();
+  });
+  toggle.addEventListener('click',function(){setOpen(!panel.classList.contains('open'))});document.getElementById('cartClose').addEventListener('click',function(){setOpen(false)});overlay.addEventListener('click',function(){setOpen(false)});
+  document.getElementById('cartWhatsapp').addEventListener('click',function(){var cart=read();if(!cart.length)return;var total=cart.reduce(function(sum,item){return sum+(item.price*item.quantity)},0);var lines=cart.map(function(item,index){return (index+1)+'. '+item.title+' × '+item.quantity+' — '+money(item.price*item.quantity)+(item.url?'\n   Product details: '+item.url:'')});var message='Hi '+contact+', I want to order from '+shop+':\n\n'+lines.join('\n\n')+'\n\nTotal: '+money(total)+'\n\nPlease confirm availability.';window.open(whatsappUrl+'?text='+encodeURIComponent(message),'_blank','noopener');});
+  document.addEventListener('keydown',function(event){if(event.key==='Escape'&&panel.classList.contains('open'))setOpen(false)});render();
 })();
 </script>
 </body>
