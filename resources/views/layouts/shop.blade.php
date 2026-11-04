@@ -95,6 +95,7 @@
   <div class="cart-empty" id="cartEmpty">Your cart is empty. Add products to order them together on WhatsApp.</div>
   <div class="cart-foot" id="cartFoot" hidden>
     <div class="cart-total"><span>Total</span><b id="cartTotal">₹0</b></div>
+    <button class="btn ghost clear-cart" type="button" id="cartClear">Clear cart</button>
     <button class="btn wa" type="button" id="cartWhatsapp"><svg class="i"><use href="#i-whatsapp"/></svg> Send order on WhatsApp</button>
   </div>
 </aside>
@@ -179,6 +180,7 @@
     var action=event.target.closest('[data-cart-action]');if(!action)return;var updated=read().map(function(item){if(item.id===action.dataset.productId&&action.dataset.cartAction==='increase')item.quantity++;if(item.id===action.dataset.productId&&action.dataset.cartAction==='decrease')item.quantity--;return item}).filter(function(item){return !(item.id===action.dataset.productId&&action.dataset.cartAction==='remove')&&item.quantity>0});save(updated);render();
   });
   toggle.addEventListener('click',function(){setOpen(!panel.classList.contains('open'))});document.getElementById('cartClose').addEventListener('click',function(){setOpen(false)});overlay.addEventListener('click',function(){setOpen(false)});
+  document.getElementById('cartClear').addEventListener('click',function(){save([]);render()});
   document.getElementById('cartWhatsapp').addEventListener('click',function(){var cart=read();if(!cart.length)return;var total=cart.reduce(function(sum,item){return sum+(item.price*item.quantity)},0);var lines=cart.map(function(item,index){return (index+1)+'. '+item.title+' × '+item.quantity+' — '+money(item.price*item.quantity)+(item.url?'\n   Product details: '+item.url:'')});var message='Hi '+contact+', I want to order from '+shop+':\n\n'+lines.join('\n\n')+'\n\nTotal: '+money(total)+'\n\nPlease confirm availability.';window.open(whatsappUrl+'?text='+encodeURIComponent(message),'_blank','noopener');});
   document.addEventListener('keydown',function(event){if(event.key==='Escape'&&panel.classList.contains('open'))setOpen(false)});render();
 })();

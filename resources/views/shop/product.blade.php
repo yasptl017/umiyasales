@@ -35,7 +35,8 @@
       @if($product->sold_out)
         <span class="btn disabled">Sold Out</span>
       @else
-        <button class="btn wa" type="button" data-cart-add data-product-id="{{ $product->id }}" data-product-title="{{ $product->title }}" data-product-price="{{ $product->price }}" data-product-url="{{ $product->detailUrl() }}"><svg class="i"><use href="#i-cart"/></svg> Add to cart</button>
+        <button class="btn cart-add" type="button" data-cart-add data-product-id="{{ $product->id }}" data-product-title="{{ $product->title }}" data-product-price="{{ $product->price }}" data-product-url="{{ $product->detailUrl() }}"><svg class="i"><use href="#i-cart"/></svg> Add to cart</button>
+        <a class="btn wa" href="{{ $product->whatsappUrl() }}" target="_blank" rel="noopener"><svg class="i"><use href="#i-whatsapp"/></svg> Buy now</a>
       @endif
       @if($product->product_url)<a class="btn ghost" href="{{ $product->product_url }}" target="_blank" rel="noopener">View original link</a>@endif
     </div>
