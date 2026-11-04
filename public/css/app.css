@@ -57,7 +57,7 @@ img{max-width:100%;display:block}
 .price s{color:var(--muted);font-size:13px}
 .price span{color:var(--green);font-weight:700;font-size:13px}
 .card .btn{margin-top:auto;width:100%}
-.card-actions{display:flex;flex-direction:column;gap:8px;margin-top:auto}.card-actions .btn{margin-top:0}.btn.cart-add{background:#fff;border:1px solid var(--primary);color:var(--primary)}.btn.cart-add:hover{background:#eef4ff}
+.card-actions{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;margin-top:auto}.card-actions .btn{margin-top:0}.card .btn.cart-add{background:#fff;border:1px solid var(--primary);color:var(--primary);padding:0}.btn.cart-add:hover{background:#eef4ff}
 .card.sold .img img{opacity:.45;filter:grayscale(1)}
 .sold-tag{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .sold-tag span{background:rgba(20,33,61,.88);color:#fff;font-weight:800;letter-spacing:1px;padding:8px 18px;border-radius:8px;transform:rotate(-8deg)}

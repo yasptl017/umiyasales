@@ -25,7 +25,7 @@
       <span class="btn disabled">Sold Out</span>
     @else
       <div class="card-actions">
-        <button class="btn cart-add" type="button" data-cart-add data-product-id="{{ $p->id }}" data-product-title="{{ $p->title }}" data-product-price="{{ $p->price }}" data-product-url="{{ $p->detailUrl() }}" aria-label="Add {{ $p->title }} to cart"><svg class="i"><use href="#i-cart"/></svg> Add to cart</button>
+        <button class="btn cart-add" type="button" data-cart-add data-product-id="{{ $p->id }}" data-product-title="{{ $p->title }}" data-product-price="{{ $p->price }}" data-product-url="{{ $p->detailUrl() }}" aria-label="Add {{ $p->title }} to cart" title="Add to cart"><svg class="i"><use href="#i-cart"/></svg></button>
         <a class="btn wa" href="{{ $p->whatsappUrl() }}" target="_blank" rel="noopener"><svg class="i"><use href="#i-whatsapp"/></svg> Buy now</a>
       </div>
     @endif
