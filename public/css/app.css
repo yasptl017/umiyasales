@@ -337,7 +337,7 @@ th{background:#f8fafd}
   .card .btn .i{width:16px;height:16px}
   .float-cart{width:50px;height:50px;right:12px;bottom:74px}
 }
-@media(max-width:360px){.card .btn{font-size:12px}.card .btn .i{display:none}}
+@media(max-width:360px){.card .btn{font-size:12px}.card .btn:not(.cart-add) .i{display:none}}
 
 /* mobile: collapsible search */
 .search-toggle,.search-close{display:none}
