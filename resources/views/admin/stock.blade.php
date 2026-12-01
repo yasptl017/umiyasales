@@ -27,7 +27,7 @@
         <td class="c-img">@if($p->image_url)<img class="thumb" src="{{ $p->image_url }}" alt="" width="52" height="52" style="display:block;width:52px;height:52px;object-fit:contain">@endif</td>
         <td class="c-title"><b>{{ \Illuminate\Support\Str::limit($p->title, 70) }}</b><br><small style="color:var(--muted)">{{ $p->categories->pluck('name')->join(', ') }}</small></td>
         <td data-l="Price">₹{{ number_format($p->price, 0) }}</td>
-        <td data-l="Qty"><input type="number" min="0" step="1" name="qty[{{ $p->id }}]" value="{{ old('qty.'.$p->id, $p->qty) }}" style="width:100px"></td>
+        <td data-l="Qty">@if($p->sold_out)<input type="number" value="0" disabled title="Sold out products always have qty 0" style="width:100px"><br><small class="tag sold_out">Sold Out</small>@else<input type="number" min="0" step="1" name="qty[{{ $p->id }}]" value="{{ old('qty.'.$p->id, $p->qty) }}" style="width:100px">@endif</td>
       </tr>
     @empty
       <tr><td colspan="4" style="text-align:center;padding:24px">No products found.</td></tr>

@@ -17,6 +17,16 @@ class Product extends Model
 
     protected $with = ['images'];
 
+    /** A sold-out product has no stock, so its quantity is always forced to 0. */
+    protected static function booted(): void
+    {
+        static::saving(function (Product $product): void {
+            if ($product->status === 'sold_out') {
+                $product->qty = 0;
+            }
+        });
+    }
+
     public function images(): HasMany
     {
         return $this->hasMany(ProductImage::class)->orderBy('sort_order')->orderBy('id');
@@ -79,9 +89,10 @@ class Product extends Model
             '{price}' => number_format($this->price, 0),
             '{link}' => (string) $this->product_url,
         ]);
-        $text .= "
+        $text .= '
 
-Product details: ".$this->detailUrl();
+Product details: '.$this->detailUrl();
+
         return Setting::whatsappUrl($text);
     }
 }

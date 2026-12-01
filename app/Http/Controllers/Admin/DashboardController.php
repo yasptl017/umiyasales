@@ -19,8 +19,8 @@ class DashboardController extends Controller
             'products' => Product::count(),
             'available' => Product::where('status', 'available')->count(),
             'soldOut' => Product::where('status', 'sold_out')->count(),
-            'totalQty' => $hasQty ? (int) Product::sum('qty') : 0,
-            'totalPrice' => $hasQty ? (float) Product::selectRaw('COALESCE(SUM(price * qty), 0) as t')->value('t') : 0.0,
+            'totalQty' => $hasQty ? (int) Product::where('status', '!=', 'sold_out')->sum('qty') : 0,
+            'totalPrice' => $hasQty ? (float) Product::where('status', '!=', 'sold_out')->selectRaw('COALESCE(SUM(price * qty), 0) as t')->value('t') : 0.0,
             'recent' => Product::with('categories')->latest()->limit(5)->get(),
         ]);
     }
