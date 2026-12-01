@@ -12,6 +12,7 @@
   <button class="btn" type="submit"><svg class="i"><use href="#i-search"/></svg> Search</button>
   @if(request()->hasAny(['q', 'category', 'status']))<a class="btn ghost" href="{{ route('admin.products.index') }}">Clear</a>@endif
   <span class="grow"></span>
+  <a class="btn ghost" href="{{ route('admin.products.export', request()->only(['q', 'category', 'status'])) }}" title="Download the products shown by the current filters">Export to Excel</a>
   <a class="btn accent" href="{{ route('admin.products.create') }}">+ Add Product</a>
 </form>
 

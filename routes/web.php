@@ -43,6 +43,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::post('password', [AuthController::class, 'password'])->name('password');
 
     Route::get('products/search', [ProductController::class, 'search'])->name('products.search');
+    Route::get('products/export', [ProductController::class, 'export'])->name('products.export');
     Route::resource('products', ProductController::class)->except('show');
     Route::patch('products/{product}/status', [ProductController::class, 'status'])->name('products.status');
     Route::patch('products/{product}/today', [ProductController::class, 'today'])->name('products.today');

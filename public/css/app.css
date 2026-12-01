@@ -155,7 +155,7 @@ th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.4p
 
 /* admin shell */
 .admbar{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.adm.collapsed{grid-template-columns:0 1fr}
+.adm.collapsed{grid-template-columns:minmax(0,1fr)}
 .adm.collapsed .side{display:none}
 
 @media(max-width:820px){
