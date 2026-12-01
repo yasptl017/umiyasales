@@ -451,3 +451,76 @@ body.lb-open{overflow:hidden}
 .visitors span{display:flex;flex-direction:column}
 .visitors b{font-size:20px;color:var(--ink)}
 @media(min-width:821px){.visitors{display:none}}
+
+/* ===== Daily entry & register ===== */
+input[type=date]{width:100%;border:1px solid #cfd8e8;border-radius:10px;padding:8px 12px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink);min-height:40px}
+.daily{max-width:760px}
+.daily .panel h2{font-size:16px}
+.d-date{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end}
+.d-day{border:1px solid var(--line);background:#f4f7fc;border-radius:10px;padding:9px 12px;font-weight:700;min-height:40px}
+.d-staff{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.d-person select:has(option[value=full]:checked){border-color:#86efac;background:#f0fdf4;color:#166534;font-weight:600}
+.d-person select:has(option[value=half]:checked){border-color:#fdba74;background:#fff7ed;color:#9a3412;font-weight:600}
+.d-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.d-hisab{table-layout:fixed}
+.d-hisab thead th{padding:0 6px 6px}
+.d-hisab thead th:first-child{width:38%}
+.d-hisab tbody th{text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink);font-weight:600;padding:10px 6px 10px 0}
+.d-hisab tbody th small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px}
+.d-hisab td{padding:8px 4px}
+.d-hisab tr:last-child th,.d-hisab tr:last-child td{border-bottom:0}
+.d-hisab input{text-align:right}
+.d-save .btn{width:100%;padding:13px;font-size:15px}
+@media(max-width:820px){
+  .d-staff{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .d-hisab thead th:first-child{width:40%}
+  .d-hisab tbody th{font-size:13px}
+  .d-hisab input{padding:9px 8px}
+  .d-save{position:sticky;bottom:0;z-index:5;background:var(--bg);padding:10px 0;margin:0 -2px}
+}
+
+.d-filter{align-items:end}
+.d-filter>div{min-width:150px}
+.d-filter label{font-size:12px;color:var(--muted)}
+.d-stats{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.d-stats .stat{padding:14px 16px}
+.d-stats .stat b{font-size:22px}
+.d-hsum{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.d-hsum>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#f9fbfe}
+.d-hsum b{display:block}
+.d-hsum span{display:block;font-size:18px;font-weight:700;color:var(--primary)}
+.d-hsum small{color:var(--muted);font-size:12px}
+.d-reg-wrap{padding:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.d-reg{font-size:13px;white-space:nowrap}
+.d-reg th,.d-reg td{padding:8px 10px;border-right:1px solid var(--line)}
+.d-reg thead th{background:#f4f7fc;font-size:11px}
+.d-reg th.d-grp{text-align:center;color:var(--ink);background:#eaf1fd}
+.d-reg .num{text-align:right;font-variant-numeric:tabular-nums}
+.d-reg .c{text-align:center}
+.d-reg .d-stick{position:sticky;left:0;z-index:1;background:#fff;box-shadow:1px 0 0 var(--line)}
+.d-reg thead .d-stick{background:#f4f7fc;z-index:2}
+.d-reg tbody tr:nth-child(even) td{background:#fafcff}
+.d-reg tbody tr:hover td{background:#eef4ff}
+.d-reg tfoot td{font-weight:800;background:#fff7ed;border-top:2px solid var(--ink)}
+.d-reg tfoot .d-stick{background:#fff7ed}
+.d-reg .d-remark{white-space:normal;min-width:180px;max-width:280px;color:var(--muted)}
+.d-att{display:inline-block;min-width:22px;border-radius:6px;font-weight:800;font-size:12px;color:var(--muted)}
+.d-att.full{background:#dcfce7;color:#166534}
+.d-att.half{background:#ffedd5;color:#9a3412}
+@media(max-width:820px){
+  .d-filter>div{flex:1 1 130px}
+  .d-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .d-stats .stat{padding:12px}
+  .d-stats .stat b{font-size:18px}
+  .d-stats .stat em{font-size:11px}
+  .d-hsum{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media print{
+  .side,.admbar,.overlay,.no-print,.flash{display:none!important}
+  .adm{display:block}
+  .main{padding:0}
+  .d-reg-wrap{overflow:visible;border:0}
+  .d-reg{font-size:10px}
+  .d-reg th,.d-reg td{padding:4px 5px}
+  .d-reg .d-stick{position:static}
+}
